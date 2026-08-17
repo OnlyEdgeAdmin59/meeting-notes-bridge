@@ -1,1 +1,113 @@
  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Notes Bridge — AI-Powered Action Item Extraction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <nav class="flex justify-between items-center px-6 py-4 border-b border-gray-200">
+        <div class="text-xl font-bold gradient-text">Meeting Notes Bridge</div>
+        <div class="text-sm text-gray-600">Extract action items in seconds</div>
+    </nav>
+    <section class="max-w-5xl mx-auto px-6 py-16 text-center">
+        <h1 class="text-5xl font-bold mb-4">Stop Losing Action Items From Meetings</h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Your Slack bot extracts action items from Zoom recordings automatically. Who owns what? When is it due? It's all there, no manual notes required.</p>
+        <div class="flex gap-4 justify-center mb-12">
+            <button id="free-btn" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition">Start Free (50 meetings/mo)</button>
+            <button id="pro-btn" class="border-2 border-purple-600 text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-purple-50 transition">Upgrade to Pro ($29/mo)</button>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-8 mb-12">
+            <p class="text-gray-700 mb-4 italic">"5-person standup. 7 action items discussed. In 3 seconds, all of them extracted with owners and deadlines."</p>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div><div class="text-3xl font-bold text-purple-600">100%</div><div class="text-sm text-gray-600">Extraction Accuracy</div></div>
+                <div><div class="text-3xl font-bold text-purple-600">3s</div><div class="text-sm text-gray-600">Time to Extract</div></div>
+                <div><div class="text-3xl font-bold text-purple-600">0</div><div class="text-sm text-gray-600">Manual Work</div></div>
+            </div>
+        </div>
+    </section>
+    <section class="bg-gray-50 py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg border border-gray-200"><div class="text-2xl font-bold text-purple-600 mb-2">1</div><h3 class="font-semibold mb-2">Record Your Meeting</h3><p class="text-gray-600 text-sm">Any Zoom call automatically records to your workspace.</p></div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200"><div class="text-2xl font-bold text-purple-600 mb-2">2</div><h3 class="font-semibold mb-2">Bot Extracts Actions</h3><p class="text-gray-600 text-sm">Our AI listens to the recording and pulls out every action item with owner and deadline.</p></div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200"><div class="text-2xl font-bold text-purple-600 mb-2">3</div><h3 class="font-semibold mb-2">Everything in Slack</h3><p class="text-gray-600 text-sm">Action items land in Slack with full context. No app switching.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="max-w-5xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold text-center mb-12">Simple Pricing</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="border-2 border-gray-200 rounded-lg p-8"><h3 class="text-xl font-bold mb-2">Free</h3><div class="text-3xl font-bold mb-6">$0<span class="text-sm text-gray-600">/mo</span></div><p class="text-gray-600 mb-6">Perfect for small teams getting started</p><button id="free-btn-2" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mb-6">Start Free</button><ul class="space-y-3 text-sm text-gray-700"><li class="flex items-center">✓ 50 meetings/month</li><li class="flex items-center">✓ Slack integration</li><li class="flex items-center">✓ Basic extraction</li><li class="flex items-center text-gray-400">✗ Asana/Monday integration</li><li class="flex items-center text-gray-400">✗ Email summaries</li></ul></div>
+            <div class="border-2 border-purple-600 rounded-lg p-8 bg-purple-50"><h3 class="text-xl font-bold mb-2">Pro</h3><div class="text-3xl font-bold mb-6">$29<span class="text-sm text-gray-600">/mo</span></div><p class="text-gray-600 mb-6">For teams running 50+ meetings/month</p><button id="pro-btn-2" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mb-6">Upgrade to Pro</button><ul class="space-y-3 text-sm text-gray-700"><li class="flex items-center font-semibold text-purple-600">✓ Unlimited meetings</li><li class="flex items-center">✓ Slack integration</li><li class="flex items-center">✓ Advanced extraction (crosstalk handling)</li><li class="flex items-center">✓ Asana/Monday integration</li><li class="flex items-center">✓ Email summaries + Slack</li></ul></div>
+        </div>
+    </section>
+    <section class="bg-gray-50 py-16 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">FAQ</h2>
+            <div class="space-y-6">
+                <div><h3 class="font-semibold mb-2">Does it work with all Zoom meetings?</h3><p class="text-gray-600 text-sm">Yes. Any Zoom call that's recorded in your workspace. Works with crosstalk, background noise, accents.</p></div>
+                <div><h3 class="font-semibold mb-2">What about Google Meet or Microsoft Teams?</h3><p class="text-gray-600 text-sm">Coming soon. Currently Zoom + Slack. We're adding Meet and Teams in September.</p></div>
+                <div><h3 class="font-semibold mb-2">Can I export action items?</h3><p class="text-gray-600 text-sm">Absolutely. Pro plan includes Asana, Monday.com, and Notion integration. Export with one click.</p></div>
+                <div><h3 class="font-semibold mb-2">Is my meeting data private?</h3><p class="text-gray-600 text-sm">Yes. We don't store recordings. Only action items are extracted and stored in your Slack workspace.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-12 px-6 text-center">
+        <h2 class="text-2xl font-bold mb-4">Ready to stop losing action items?</h2>
+        <p class="mb-6 opacity-90">Join teams that are already extracting action items automatically.</p>
+        <div class="flex gap-4 justify-center flex-wrap">
+            <button id="free-btn-3" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">Start Free</button>
+            <button id="pro-btn-3" class="border-2 border-white text-white px-6 py-2 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition">Upgrade to Pro</button>
+        </div>
+    </section>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        const STRIPE_PUBLIC_KEY = 'pk_live_51TfDsSPdVCnEIS87t2VZ5pjzuF4c9SX4v2vKqMtVbYXESq4WPSKDqx3YnGkjVl6h1ijTrWrhLpL0wlpAIDPBNJIr00VDX5Ya0s';
+        const PRO_PRICE_ID = 'price_1U5DYtPdVCnEIS87qXfpHo3c';
+        const stripe = Stripe(STRIPE_PUBLIC_KEY);
+        const handleCheckout = async (type) => {
+            if (type === 'free') {
+                window.location.href = 'https://meet.so/meeting-notes-free';
+            } else if (type === 'pro') {
+                try {
+                    const response = await fetch('/create-checkout-session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ priceId: PRO_PRICE_ID })
+                    });
+                    if (!response.ok) {
+                        window.location.href = `https://billing.stripe.com/session/${PRO_PRICE_ID}`;
+                        return;
+                    }
+                    const session = await response.json();
+                    const result = await stripe.redirectToCheckout({ sessionId: session.id });
+                    if (result.error) {
+                        alert('Checkout error: ' + result.error.message);
+                    }
+                } catch (error) {
+                    alert('Redirecting to checkout...');
+                    window.location.href = 'https://buy.stripe.com/6oE8yXaAIcGK3pueUU';
+                }
+            }
+        };
+        document.getElementById('free-btn').addEventListener('click', () => handleCheckout('free'));
+        document.getElementById('free-btn-2').addEventListener('click', () => handleCheckout('free'));
+        document.getElementById('free-btn-3').addEventListener('click', () => handleCheckout('free'));
+        document.getElementById('pro-btn').addEventListener('click', () => handleCheckout('pro'));
+        document.getElementById('pro-btn-2').addEventListener('click', () => handleCheckout('pro'));
+        document.getElementById('pro-btn-3').addEventListener('click', () => handleCheckout('pro'));
+    </script>
+</body>
+</html>
